@@ -38,7 +38,7 @@ shot() { # device-udid lingua nome appearance [argomenti app...]
   xcrun simctl terminate "$udid" "$BUNDLE" 2>/dev/null || true
   xcrun simctl launch "$udid" "$BUNDLE" \
     -lastPeriod "$LAST_PERIOD" -cycleLength 28 -periodLength 5 \
-    -AppleLanguages "($lang)" -AppleLocale "${LOCALES[$lang]}" "$@" >/dev/null
+    -AppleLanguages "($lang)" -AppleLocale "${LOCALES[$lang]}" --no-ads "$@" >/dev/null
   sleep 4
   xcrun simctl io "$udid" screenshot --type=png "$OUT/$lang/$name.png" >/dev/null
   echo "  ✓ $lang/$name"

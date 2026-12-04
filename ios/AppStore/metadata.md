@@ -39,7 +39,6 @@ Per ogni ciclo viene evidenziato il primo lunedì disponibile non ancora passato
 SEMPLICE E PRIVATA
 • Nessun account, nessuna registrazione
 • I dati restano solo sul tuo dispositivo
-• Nessuna pubblicità e nessun tracciamento
 • Funziona offline
 • Modalità scura e supporto per iPad
 
@@ -74,14 +73,28 @@ Le versioni senza titoli sono in `screenshots/raw/`.
 
 ## App Privacy (questionario)
 
-- "Do you or your third-party partners collect data from this app?" → **No, we do not collect data from this app.**
-- Risultato sulla pagina dello store: **Data Not Collected**.
-  (I dati restano in UserDefaults sul dispositivo: per Apple non è "raccolta".)
+L'app include Google Mobile Ads (AdMob) con banner **non personalizzati**, senza ATT e senza accesso all'IDFA.
+Rispondere **Sì, raccogliamo dati** e dichiarare (nessuna categoria usata per il tracciamento):
+
+| Categoria | Finalità | Collegata all'utente |
+| --- | --- | --- |
+| Posizione approssimativa | Pubblicità di terze parti, analisi | Sì |
+| ID dispositivo | Pubblicità di terze parti, analisi | Sì |
+| Interazione con il prodotto | Pubblicità di terze parti, analisi | Sì |
+| Altri dati sull'utilizzo (dati sulla pubblicità) | Pubblicità di terze parti, analisi | Sì |
+| Dati sui crash | Analisi, funzionalità dell'app | No |
+| Dati sulle prestazioni | Pubblicità di terze parti, analisi, funzionalità dell'app | Sì |
+| Altri dati di diagnosi | Pubblicità di terze parti, analisi, funzionalità dell'app | Sì |
+
+Le date e le durate inserite restano in UserDefaults sul dispositivo e non vengono passate al SDK.
+Riesaminare la dichiarazione se si abilitano ATT, annunci personalizzati o mediazione.
+Riferimento: https://developers.google.com/admob/ios/privacy/data-disclosure
 
 ## Classificazione per età (questionario)
 
 - Tutto **No/Nessuno**, tranne *Informazioni mediche o terapeutiche* → **Infrequente/Lieve**.
 - Niente contenuti generati dagli utenti, niente web aperto, niente chat, niente acquisti.
+- Pubblicità: **Sì** (banner AdMob). In AdMob limitare le categorie sensibili coerentemente con la classificazione.
 - Esito atteso: 9+ o 13+ a seconda di come Apple pesa i temi medici; va bene in entrambi i casi.
 
 ## Esportazione / crittografia
@@ -97,7 +110,8 @@ Già dichiarato nel progetto (`ITSAppUsesNonExemptEncryption = NO`): nessuna dom
 ```
 UteroDate is a simple, offline calculator that helps patients find which Mondays fall within the recommended window for a hysteroscopy (from the end of the menstrual flow up to 14 days later), for the next 5 cycles.
 
-- No account, no network access, no data collection. Inputs are stored only on device (UserDefaults).
+- No account. Inputs are stored only on device (UserDefaults) and are never sent anywhere.
+- The app shows a Google AdMob banner with non-personalized ads only. Consent is collected with Google UMP where required (EEA/UK/CH); no App Tracking Transparency prompt and no IDFA access. Ad privacy preferences can be reopened from the Info sheet.
 - Mondays are shown because the hysteroscopy sessions at the referring gynecology practice are scheduled on Mondays; the app is useful to any patient whose clinic follows the same schedule.
 - The app does not diagnose or provide medical advice: results are clearly presented as estimates, and the Info sheet ("i" button) reminds users to confirm the appointment with their doctor.
 ```

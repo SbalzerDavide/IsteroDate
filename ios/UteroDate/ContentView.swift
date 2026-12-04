@@ -55,6 +55,7 @@ struct ContentView: View {
                     if target > 0 { proxy.scrollTo(target, anchor: .top) }
                 }
             }
+            .safeAreaInset(edge: .bottom, spacing: 0) { AdBanner() }
             .scrollEdgeEffectStyle(.soft, for: .top)
             .background { BackgroundGradient() }
             .navigationTitle("UteroDate")
@@ -276,6 +277,7 @@ private struct BackgroundGradient: View {
 
 private struct InfoSheet: View {
     @Environment(\.dismiss) private var dismiss
+    @State private var ads = AdsManager.shared
 
     var body: some View {
         NavigationStack {
@@ -297,6 +299,13 @@ private struct InfoSheet: View {
                         .font(.footnote)
                         .foregroundStyle(.secondary)
                         .padding(.top, 8)
+
+                    if ads.isPrivacyOptionsRequired {
+                        Button("Preferenze privacy annunci", systemImage: "hand.raised") {
+                            ads.presentPrivacyOptions()
+                        }
+                        .padding(.top, 8)
+                    }
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding()
