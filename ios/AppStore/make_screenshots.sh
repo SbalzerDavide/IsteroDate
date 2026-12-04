@@ -9,33 +9,39 @@ OUT="$HERE/screenshots/raw"
 DD="${TMPDIR:-/tmp}/uterodate-screens-dd"
 BUNDLE=com.davidesbalzer.uterodate
 
-# Dispositivi richiesti: iPhone 6.9" e iPad 13".
+# Dispositivi richiesti: iPhone 6.3" (1206×2622, quello che App Store Connect
+# chiede oggi) e iPad 13".
 typeset -A DEVICES
 DEVICES=(
-  iphone69 "iPhone 18 Pro Max"
+  iphone63 "iPhone 18 Pro"
   ipad13   "iPad Pro 13-inch (M5)"
 )
+
+# Lingue (sovrascrivibili: LANGS="it en" ./make_screenshots.sh) e relativi locale.
+LANGS=(${=LANGS:-it en es fr de})
+typeset -A LOCALES
+LOCALES=(it it_IT en en_US es es_ES fr fr_FR de de_DE)
 
 # Ultima mestruazione: 23 novembre 2026 (con "oggi" = inizio dicembre mostra
 # una data passata, una consigliata e le alternative).
 LAST_PERIOD=$(python3 -c "import time,datetime;print(time.mktime(datetime.datetime(2026,11,23,12).timetuple())-978307200)")
 
-mkdir -p "$OUT"
 
 xcodebuild build -project "$PROJECT" -scheme UteroDate -configuration Debug \
   -destination 'generic/platform=iOS Simulator' -derivedDataPath "$DD" -quiet
 APP="$DD/Build/Products/Debug-iphonesimulator/UteroDate.app"
 
-shot() { # device-udid nome appearance [argomenti app...]
-  local udid=$1 name=$2 appearance=$3; shift 3
+shot() { # device-udid lingua nome appearance [argomenti app...]
+  local udid=$1 lang=$2 name=$3 appearance=$4; shift 4
+  mkdir -p "$OUT/$lang"
   xcrun simctl ui "$udid" appearance "$appearance"
   xcrun simctl terminate "$udid" "$BUNDLE" 2>/dev/null || true
   xcrun simctl launch "$udid" "$BUNDLE" \
     -lastPeriod "$LAST_PERIOD" -cycleLength 28 -periodLength 5 \
-    -AppleLanguages "(it)" -AppleLocale it_IT "$@" >/dev/null
+    -AppleLanguages "($lang)" -AppleLocale "${LOCALES[$lang]}" "$@" >/dev/null
   sleep 4
-  xcrun simctl io "$udid" screenshot --type=png "$OUT/$name.png" >/dev/null
-  echo "  ✓ $name"
+  xcrun simctl io "$udid" screenshot --type=png "$OUT/$lang/$name.png" >/dev/null
+  echo "  ✓ $lang/$name"
 }
 
 for key in ${(k)DEVICES}; do
@@ -49,11 +55,13 @@ for key in ${(k)DEVICES}; do
     --batteryState charged --batteryLevel 100
   xcrun simctl install "$udid" "$APP"
 
-  shot "$udid" "${key}-1-home"       light
-  shot "$udid" "${key}-2-cicli"      light -scrollToCycle 2
-  shot "$udid" "${key}-3-info"       light --show-info
-  shot "$udid" "${key}-4-home-dark"  dark
-  shot "$udid" "${key}-5-cicli-dark" dark  -scrollToCycle 3
+  for lang in $LANGS; do
+    shot "$udid" $lang "${key}-1-home"       light
+    shot "$udid" $lang "${key}-2-cicli"      light -scrollToCycle 2
+    shot "$udid" $lang "${key}-3-info"       light --show-info
+    shot "$udid" $lang "${key}-4-home-dark"  dark
+    shot "$udid" $lang "${key}-5-cicli-dark" dark  -scrollToCycle 3
+  done
 
   xcrun simctl ui "$udid" appearance light
   xcrun simctl status_bar "$udid" clear

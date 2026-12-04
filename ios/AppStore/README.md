@@ -25,7 +25,8 @@ Stato al 4 dicembre 2026. ✅ = fatto, 👤 = serve un'azione tua.
 - 👤 Creare l'app: *My Apps → + → New App* (piattaforma iOS, lingua primaria **Italiano**, bundle ID sopra, SKU es. `uterodate-ios`).
 - 👤 Verificare che il nome **"UteroDate"** sia libero (deve essere unico sullo store).
 - ✅ Testi pronti → [`metadata.md`](metadata.md) (nome, sottotitolo, descrizione, keyword, note per la revisione).
-- ✅ Screenshot pronti → `screenshots/final/` (iPhone 6.9" 1320×2868 e iPad 13" 2064×2752).
+- ✅ Screenshot pronti → `screenshots/final/<lingua>/` (it, en, es, fr, de; iPhone 6.3" 1206×2622 e iPad 13" 2064×2752).
+- ✅ App localizzata in italiano, inglese, spagnolo, francese e tedesco (`UteroDate/Localizable.xcstrings`); testi store tradotti in `metadata-translations.json`.
 - ✅ Privacy policy e pagina di supporto scritte → `../../privacy.html`, `../../supporto.html`.
 - 👤 **Pubblicare** le due pagine a un URL pubblico (es. GitHub Pages del repo) (email di supporto: davidesbalzer@gmail.com ✅).
 - 👤 Questionario **App Privacy**: "Data Not Collected" (vedi `metadata.md`).
@@ -58,8 +59,8 @@ Stato al 4 dicembre 2026. ✅ = fatto, 👤 = serve un'azione tua.
 
 ```sh
 cd ios/AppStore
-./make_screenshots.sh            # screenshot grezzi dal simulatore → screenshots/raw
-swift compose_screenshots.swift  # versione con titoli → screenshots/final
+./make_screenshots.sh            # screenshot grezzi dal simulatore → screenshots/raw/<lingua> (LANGS="it en" per limitarle)
+swift compose_screenshots.swift  # versione con titoli → screenshots/final/<lingua>
 ```
 
 Lo script usa gli argomenti di avvio `-lastPeriod`, `-scrollToCycle N` e `--show-info`

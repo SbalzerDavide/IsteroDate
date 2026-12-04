@@ -9,13 +9,15 @@ let rawDir = here.appendingPathComponent("screenshots/raw")
 let outDir = here.appendingPathComponent("screenshots/final")
 try? FileManager.default.createDirectory(at: outDir, withIntermediateDirectories: true)
 
-let captions: [String: (title: String, subtitle: String)] = [
-    "1-home": ("Il lunedì giusto\nper l'isteroscopia", "Inserisci l'ultima mestruazione, al resto pensa l'app"),
-    "2-cicli": ("I prossimi 5 cicli,\ngià calcolati", "Finestra utile e lunedì disponibili per ogni ciclo"),
-    "3-info": ("Regole chiare,\nnessun dubbio", "Fino a 14 giorni dopo la fine del flusso"),
-    "4-home-dark": ("Elegante anche\nal buio", "Supporto completo alla modalità scura"),
-    "5-cicli-dark": ("Privata per\nprogettazione", "Nessun account, nessun dato raccolto"),
-]
+// Didascalie per lingua da metadata-translations.json ("it", "en-US", ...).
+let langKeys = ["it": "it", "en": "en-US", "es": "es-ES", "fr": "fr-FR", "de": "de-DE"]
+let translations = try JSONSerialization.jsonObject(
+    with: Data(contentsOf: here.appendingPathComponent("metadata-translations.json"))) as! [String: Any]
+func captions(for lang: String) -> [String: (title: String, subtitle: String)] {
+    let entry = translations[langKeys[lang] ?? lang] as! [String: Any]
+    let caps = entry["captions"] as! [String: [String: String]]
+    return caps.mapValues { ($0["title"]!, $0["subtitle"]!) }
+}
 
 func color(_ hex: UInt32) -> NSColor {
     NSColor(srgbRed: CGFloat((hex >> 16) & 0xFF) / 255, green: CGFloat((hex >> 8) & 0xFF) / 255,
@@ -89,14 +91,21 @@ func compose(raw: URL, caption: (title: String, subtitle: String), dark: Bool, o
     try png.write(to: out)
 }
 
-let files = (try FileManager.default.contentsOfDirectory(atPath: rawDir.path)).filter { $0.hasSuffix(".png") }.sorted()
-for file in files {
-    let base = (file as NSString).deletingPathExtension
-    guard let dash = base.firstIndex(of: "-") else { continue }
-    let key = String(base[base.index(after: dash)...])
-    guard let caption = captions[key] else { continue }
-    try compose(raw: rawDir.appendingPathComponent(file), caption: caption, dark: key.contains("dark"),
-                out: outDir.appendingPathComponent(file))
-    print("✓ \(file)")
+let langs = (try FileManager.default.contentsOfDirectory(atPath: rawDir.path))
+    .filter { langKeys[$0] != nil }.sorted()
+for lang in langs {
+    let caps = captions(for: lang)
+    let inDir = rawDir.appendingPathComponent(lang), langOut = outDir.appendingPathComponent(lang)
+    try? FileManager.default.createDirectory(at: langOut, withIntermediateDirectories: true)
+    let files = (try FileManager.default.contentsOfDirectory(atPath: inDir.path)).filter { $0.hasSuffix(".png") }.sorted()
+    for file in files {
+        let base = (file as NSString).deletingPathExtension
+        guard let dash = base.firstIndex(of: "-") else { continue }
+        let key = String(base[base.index(after: dash)...])
+        guard let caption = caps[key] else { continue }
+        try compose(raw: inDir.appendingPathComponent(file), caption: caption, dark: key.contains("dark"),
+                    out: langOut.appendingPathComponent(file))
+        print("✓ \(lang)/\(file)")
+    }
 }
-print("Screenshot finali in \(outDir.path)")
+print("Screenshot finali in \(outDir.path)/<lingua>")

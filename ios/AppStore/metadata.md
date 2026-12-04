@@ -61,14 +61,15 @@ Prima versione di UteroDate.
 
 ## Screenshot
 
-Cartella `screenshots/final/`, nell'ordine 1 → 5:
+Cartella `screenshots/final/<lingua>/`, nell'ordine 1 → 5:
 
 | Dispositivo | File | Dimensione |
 |---|---|---|
-| iPhone 6.9" | `iphone69-1-home.png` … `iphone69-5-cicli-dark.png` | 1320×2868 |
+| iPhone 6.3" | `iphone63-1-home.png` … `iphone63-5-cicli-dark.png` | 1206×2622 |
 | iPad 13" | `ipad13-1-home.png` … `ipad13-5-cicli-dark.png` | 2064×2752 |
 
-Le dimensioni più piccole (6.5", 6.1", 11"…) vengono ricavate automaticamente da App Store Connect.
+App Store Connect oggi chiede le dimensioni 6.3" per iPhone e le usa anche per gli altri modelli.
+Traduzioni (en-US, es-ES, fr-FR, de-DE) in [`metadata-translations.json`](metadata-translations.json).
 Le versioni senza titoli sono in `screenshots/raw/`.
 
 ## App Privacy (questionario)
