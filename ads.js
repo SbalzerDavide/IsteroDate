@@ -5,7 +5,7 @@
     var ADSENSE_CLIENT = 'ca-pub-7196526664587641';
     // ID dell'unità annuncio "display" creata in AdSense > Annunci > Per unità annuncio.
     // Finché è vuoto il banner non viene caricato.
-    var ADSENSE_SLOT = '';
+    var ADSENSE_SLOT = '9730089621'; // uterodate_web_bottom_banner
 
     var container = document.getElementById('ad-banner');
     if (!container || !ADSENSE_SLOT) return;
