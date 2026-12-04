@@ -38,8 +38,8 @@ Per ogni ciclo viene evidenziato il primo lunedì disponibile non ancora passato
 
 SEMPLICE E PRIVATA
 • Nessun account, nessuna registrazione
-• I dati restano solo sul tuo dispositivo
-• Funziona offline
+• I dati del ciclo restano solo sul tuo dispositivo
+• Il calcolo funziona anche offline
 • Modalità scura e supporto per iPad
 
 AVVERTENZA
